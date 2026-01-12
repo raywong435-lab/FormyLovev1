@@ -1,0 +1,163 @@
+/* 1. 全域與基本設定 (行動裝置優先) */
+:root {
+    --primary-color: #007bff;
+    --background-color: #f0f2f5;
+    --surface-color: #ffffff;
+    --text-color: #333333;
+    --muted-text-color: #6c757d;
+    --border-color: #dee2e6;
+    --error-color: #dc3545;
+    --header-height: 56px;
+    --footer-height: 48px;
+    --touch-target-size: 44px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+h1, h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+/* 2. 主要佈局元件 */
+.app-header, .app-footer {
+    background-color: var(--surface-color);
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    z-index: 10;
+}
+
+.app-header {
+    height: var(--header-height);
+}
+
+.app-footer {
+    height: var(--footer-height);
+    font-size: 0.875rem;
+    color: var(--muted-text-color);
+    box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+}
+
+.app-header h1 {
+    font-size: 1.125rem;
+}
+
+.app-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.content-section {
+    background-color: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+/* 3. 表單與互動樣式 */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* --- 新增：錯誤狀態樣式 --- */
+.form-group input.is-invalid {
+    border-color: var(--error-color);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    min-height: 1.2em; /* 避免內容跳動 */
+}
+
+.reset-button {
+    display: inline-block;
+    width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: var(--muted-text-color);
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+/* 4. 結果顯示樣式 */
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.result-item:last-child {
+    border-bottom: none;
+}
+.result-item span:first-child {
+    color: var(--muted-text-color);
+}
+.result-item span:last-child {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- 新增：重要結果的凸顯樣式 --- */
+.result-item span.important {
+    color: var(--error-color);
+    font-size: 1.1rem;
+}
+
+
+/* 5. 響應式設計 (桌面版) */
+@media (min-width: 768px) {
+    .app-content {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
