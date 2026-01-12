@@ -1,11 +1,11 @@
 const CACHE_NAME = 'my-pwa-cache-v1';
 // 需要快取的核心檔案列表
 const urlsToCache = [
-  '/<Your-Repository-Name>/',
-  '/<Your-Repository-Name>/index.html',
-  '/<Your-Repository-Name>/style.css',
-  '/<Your-Repository-Name>/app.js',
-  '/<Your-Repository-Name>/images/icons/icon-192x192.png'
+  '/FormyLovev1/',
+  '/FormyLovev1/index.html',
+  '/FormyLovev1/style.css',
+  '/FormyLovev1/app.js',
+  '/FormyLovev1/images/icons/icon-192x192.png'
 ];
 
 // 1. 安裝 Service Worker 並快取核心檔案
@@ -29,7 +29,7 @@ self.addEventListener('fetch', event => {
           return response;
         }
         // 否則，發出網路請求
-        return fetch(event.[...](asc_slot://start-slot-21)request);
+        return fetch(event.request);
       })
   );
 });
